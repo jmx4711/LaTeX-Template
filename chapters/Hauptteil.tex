@@ -1,0 +1,32 @@
+\section{Hauptteil}
+Hier folgt der analytische bzw. konzeptionelle Kern der Arbeit.
+
+\subsection{Anforderungsdefinition}
+In technischen Arbeiten lassen sich mathematische Formeln wie $E = mc^2$ direkt im Fließtext oder als abgesetzte Gleichung einfügen:
+
+\begin{equation}
+  f(x) = \int_{-\infty}^{\infty} e^{-x} \, dx
+  \label{eq:integral-1}
+\end{equation}
+
+\subsection{Anforderungsanalyse}
+Programmiercode kann übersichtlich über die \texttt{listings}-Umgebung eingebunden werden:
+
+\begin{lstlisting}[language=Python]
+def hallo_welt():
+    print("Hallo von LuaLaTeX!")
+\end{lstlisting}
+
+% Beispiel für eine Abbildung (erscheint automatisch im Abbildungsverzeichnis)
+\begin{figure}[htbp]
+  \centering
+  \IfFileExists{Pictures/330px-LaTeX_project_logo_bird.png}{%
+    \includegraphics[width=0.5\textwidth]{Pictures/330px-LaTeX_project_logo_bird.png}%
+  }{%
+    \fbox{\parbox[c][3cm]{0.6\textwidth}{\centering Beispielabbildung (Bilddatei unter \texttt{Pictures/...} ablegen)}}%
+  }
+  \caption{Beispielhafte Abbildung}
+  \label{fig:bild-1}
+\end{figure}
+
+Wie in Abbildung~\ref{fig:bild-1} und Tabelle~\ref{tab:beispiel} zu sehen ist, lassen sich Querverweise automatisch verknüpfen.

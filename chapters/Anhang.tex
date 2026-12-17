@@ -1,0 +1,30 @@
+\appendix
+\pagenumbering{Roman}
+\setcounter{page}{8}
+
+\newcounter{anhang}
+\DeclareNewTOC[
+  type=anhang,
+  listname={Anhangsverzeichnis},
+  setup=leveldown,
+  tocentrystyle=tocline,
+  tocentryindent=0pt,
+  tocentrynumwidth=2.5em
+]{anh}
+
+\newcommand{\anhang}[1]{%
+  \refstepcounter{anhang}%
+  \subsection*{Anhang~\theanhang: #1}%
+  \addxcontentsline{anh}{anhang}{Anhang~\theanhang: #1}%
+}
+
+\addsec{Anhang}
+\listoftoc*{anh}
+
+\vspace{0.5cm}
+
+\anhang{Zusätzliche Auswertungen und Rohdaten}
+Hier folgen ergänzende Materialien, Fragebögen, Tabellen oder Quellcode-Auszüge.
+
+\anhang{Weiterer Testanhang}
+Hier folgt nur Müll.

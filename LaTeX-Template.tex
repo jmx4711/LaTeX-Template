@@ -1,0 +1,286 @@
+% !TEX program = lualatex
+% --- LaTeX-Vorlage für Projekt-, Studien- und Bachelorarbeiten (DHBW-Stil) ---
+
+\documentclass[
+  11pt,
+  a4paper,
+  ngerman,
+  listof=totoc,            % Abbildungs- & Tabellenverzeichnis ins Inhaltsverzeichnis
+  listof=flat,             % Dass Abb. & Tab-Verzeichnisse nicht hierarchisch sind
+  bibliography=totoc       % Literaturverzeichnis ins Inhaltsverzeichnis
+]{scrartcl}
+
+% --- Sprach- & Schrifteinstellungen (LuaLaTeX) ---
+\usepackage{fontspec}
+\usepackage{setspace}
+\usepackage{babel}         % Deutsche Begriffe (Inhaltsverzeichnis, Literaturverzeichnis, etc.)
+\usepackage{csquotes}      % Saubere deutsche Anführungszeichen mit \enquote{Text}
+
+% --- Schriftart anpassen (optional) ---
+% Standard ist Latin Modern. Für eine serifenlose Optik wie in der Word-Vorlage:
+% \setmainfont{Calibri}
+% \setsansfont{Calibri}
+% Alternativ serifenlos mit Standard-Schrift:
+% \renewcommand{\familydefault}{\sfdefault}
+\onehalfspacing
+
+% --- Seitenränder & Layout ---
+\usepackage[
+  left=2.5cm,
+  right=2.5cm,
+  top=2.5cm,
+  bottom=2.5cm,
+  headheight=18pt
+]{geometry}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5em}
+\makeatletter
+\renewcommand{\@pnumwidth}{2em} % Damit die Seitenzahlen (römisch) nicht kein Overflow erzeugen
+\makeatother
+
+% --- Kopf- und Fußzeilen (wie in der PDF-Vorlage) ---
+\usepackage[
+  automark,
+  headsepline=0.4pt,
+  footsepline=0.4pt
+]{scrlayer-scrpage}
+
+\clearpairofpagestyles
+\automark[section]{section}
+
+% Stil für den Hauptteil (Kopfzeile: Kapitelname | Fußzeile: Autor links, Seitenzahl rechts)
+\newpairofpagestyles{hauptteil}{
+  \ihead{\headmark}
+  \ohead{\autorName}
+  \cfoot{\pagemark}
+% Font auf nicht kursiv setzen
+%   \setkomafont{pagehead}{\normalfont}
+}
+
+% Stil für Verzeichnisse & Abstract (ohne Kopfzeile, zentrierte römische Seitenzahl unten)
+\newpairofpagestyles{vorspann}{
+  \KOMAoptions{headsepline=false, footsepline=false}
+  \cfoot{\pagemark}
+  \pagenumbering{Roman}
+}
+
+% --- Mathematische & Technische Pakete ---
+\usepackage{amsmath, amssymb} % Formeln und mathematische Symbole
+\usepackage{graphicx}         % Bilder einbinden (\includegraphics)
+\usepackage{booktabs}         % Professionelle Tabellen (\toprule, \midrule, \bottomrule)
+\usepackage{tabularx}         % Tabellen mit automatischer Spaltenbreite
+\usepackage{microtype}        % Verbesserte Typografie & Randausgleich
+\usepackage{xcolor}           % Farben (inkl. DHBW-Rot & -Grau)
+\usepackage{datetime2}        % Abbilden von Datums- und Zeitformaten
+\usepackage[
+  notes,
+  backend=biber,
+  autocite=footnote
+]{biblatex-chicago}
+\addbibresource{references.bib}
+
+% DHBW-Farben definieren
+\definecolor{dhbwrot}{RGB}{226, 0, 26}
+\definecolor{dhbwgrau}{RGB}{92, 105, 113}
+
+% Gleichungen nach Sektionen nummerieren
+\numberwithin{equation}{section}
+
+% --- Abkürzungsverzeichnis (alphabetisch sortiert und nach Anfangsbuchstaben gruppiert) ---
+\PassOptionsToPackage{lang-warn=false}{datatool-base}
+\usepackage[acronym,nonumberlist]{glossaries}
+\makenoidxglossaries
+\ExplSyntaxOn
+\msg_redirect_name:nnn { glossaries } { presort } { none }
+\ExplSyntaxOff
+
+\newacronym{DHBW}{DHBW}{Duale Hochschule Baden-Württemberg}
+\newacronym{PDF}{PDF}{Portable Document Format}
+\newacronym{AD}{AD}{Analog Devices}
+
+% --- Quellcode-Darstellung (für technische Arbeiten) ---
+\usepackage{listings}
+\lstset{
+  basicstyle=\ttfamily\small,
+  breaklines=true,
+  frame=single,
+  backgroundcolor=\color{gray!5},
+  rulecolor=\color{gray!40}
+}
+
+% --- Klickbare Links im PDF ---
+\usepackage[hidelinks]{hyperref}
+
+% ==============================================================================
+% --- ZENTRALE DOKUMENTDATEN (Hier deine eigenen Daten eintragen) ---
+% ==============================================================================
+\newcommand{\arbeitTitel}{Titel der Arbeit wird hier beschrieben}
+\newcommand{\arbeitArt}{Art der Arbeit} % z. B. Projektarbeit / Bachelorarbeit
+\newcommand{\autorName}{Jonas Fischer}
+\newcommand{\abgabeDatum}{%
+  \begingroup
+    \DTMsetstyle{german-numeric}%
+    \DTMtoday
+  \endgroup
+}
+\newcommand{\abgabeDatumLang}{%
+  \begingroup
+    \DTMsetstyle{german}%
+    \DTMtoday
+  \endgroup
+}
+\newcommand{\bearbeitungsZeitraum}{dd.mm.yyyy - \abgabeDatum}
+\newcommand{\matrikelNummer}{3704789}
+\newcommand{\abgabeOrt}{Ort}
+\newcommand{\dhbwLogoPfad}{Pictures/dhbw-logo.jpg} % Pfad zum DHBW-Logo anpassen
+
+% ==============================================================================
+\begin{document}
+
+% ------------------------------------------------------------------------------
+% SEITE 1: DECKBLATT (ohne Seitenzahl)
+% ------------------------------------------------------------------------------
+\begin{titlepage}
+  \thispagestyle{empty}
+
+% One centralized
+  \begin{center}
+    \includegraphics[width=0.8\textwidth]{Pictures/dhbw-logo.jpg}
+  \end{center}
+
+% Two aligned
+%   \includegraphics[width=0.45\textwidth]{Pictures/dhbw-logo.jpg}%
+%   \hfill
+%   \includegraphics[width=0.45\textwidth]{Pictures/dhbw-logo.jpg}%
+  
+
+  \vspace*{3cm}
+
+  \begin{center}
+    {\sffamily\bfseries\Huge \arbeitTitel \par}
+    \vspace{1.2cm}
+    {\sffamily\Large \arbeitArt \par}
+    \vspace{2cm}
+    {\large von \par}
+    \vspace{0.4cm}
+    {\sffamily\bfseries\Large \autorName \par}
+    \vspace{0.6cm}
+    {\large \abgabeDatumLang \par}
+  \end{center}
+
+  \vfill
+
+  % Metadaten-Block unten auf dem Deckblatt
+  \begin{center}
+    \begin{tabularx}{0.8\textwidth}{@{} X r @{}}
+      \toprule
+      \textbf{Bearbeitungszeitraum:} & \bearbeitungsZeitraum \\
+      \textbf{Matrikelnummer:}       & \matrikelNummer \\
+    \end{tabularx}
+  \end{center}
+
+  \vspace*{0.5cm}
+\end{titlepage}
+
+% ------------------------------------------------------------------------------
+% VORSPANN (Römische Seitenzahlen ab II)
+% ------------------------------------------------------------------------------
+\pagestyle{vorspann}
+\setcounter{page}{2}
+
+\section*{Angaben zur geschlechtersensiblen Sprache}
+Entweder: generisches maskulin\\
+Oder: Gendersternchen wie im Leitfaden der DHBW Stuttgart beschrieben
+
+\vspace{2.5cm}
+
+\section*{Erklärung zur Eigenleistung}
+Ich versichere hiermit, dass ich meine \arbeitArt{} mit dem Thema \enquote{\arbeitTitel} selbstständig verfasst und keine anderen als die angegebenen physischen und elektronischen Quellen und Hilfsmittel benutzt habe. Ich versichere zudem, dass die eingereichte elektronische Fassung mit der Fassung für die Betreuungspersonen übereinstimmt.
+
+\vspace{2.5cm}
+
+\abgabeOrt, den \abgabeDatumLang
+
+\begin{tabularx}{\textwidth}{@{} p{6cm} @{\hspace{2cm}} X @{}}
+  \hrulefill & \hrulefill \\
+  Ort, Datum & Unterschrift \\
+\end{tabularx}
+
+\newpage
+
+% ------------------------------------------------------------------------------
+% SEITE 3: ABSTRACT (Seite III)
+% ------------------------------------------------------------------------------
+\section*{Abstract}
+Hier steht eine prägnante Zusammenfassung der Arbeit (Zielsetzung, Vorgehensweise und wichtigste Ergebnisse) auf Deutsch oder Englisch.
+
+\newpage
+
+% ------------------------------------------------------------------------------
+% SEITE 4: INHALTSVERZEICHNIS (Seite IV)
+% ------------------------------------------------------------------------------
+\tableofcontents
+\newpage
+
+% ------------------------------------------------------------------------------
+% SEITE 5: ABBILDUNGSVERZEICHNIS (Seite V)
+% ------------------------------------------------------------------------------
+\listoffigures
+\newpage
+
+% ------------------------------------------------------------------------------
+% SEITE 6: TABELLENVERZEICHNIS (Seite VI)
+% ------------------------------------------------------------------------------
+\listoftables
+\newpage
+
+% ------------------------------------------------------------------------------
+% SEITE 7: ABKÜRZUNGSVERZEICHNIS (Seite VII)
+% ------------------------------------------------------------------------------
+\printnoidxglossary[
+  type=\acronymtype,
+  style=listgroup,
+  title={Abkürzungsverzeichnis}
+]
+
+\newpage
+
+% ------------------------------------------------------------------------------
+% HAUPTTEIL (Arabische Seitenzahlen ab 1, laufende Kopf- & Fußzeile)
+% ------------------------------------------------------------------------------
+\pagenumbering{arabic}
+\pagestyle{hauptteil}
+
+\input{chapters/Einleitung}
+
+\newpage
+
+\input{chapters/Grundlagen}
+
+\newpage
+
+\input{chapters/Hauptteil}
+
+\newpage
+
+\input{chapters/Schluss}
+
+\newpage
+
+% ------------------------------------------------------------------------------
+% LITERATURVERZEICHNIS (Arabische Seitenzahl läuft weiter)
+% ------------------------------------------------------------------------------
+\printbibliography[
+  heading=bibintoc,
+  title={Literaturverzeichnis}
+]
+
+\newpage
+
+% ------------------------------------------------------------------------------
+% ANHANG (Römische Seitenzahlen laufen weiter; ab VIII )
+% ------------------------------------------------------------------------------
+\input{chapters/Anhang}
+
+\end{document}
